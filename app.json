@@ -1,0 +1,68 @@
+{
+  "name": "Telegram Video Split Bot",
+  "description": "Advanced Telegram bot for splitting videos with custom templates and exact split-core positioning interface",
+  "repository": "https://github.com/yourusername/telegram-video-split-bot",
+  "logo": "https://node-js-sample.herokuapp.com/node.png",
+  "keywords": ["telegram", "bot", "video", "split", "ffmpeg", "pyrogram"],
+  "image": "heroku/python",
+  "buildpacks": [
+    {
+      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest.git"
+    },
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [],
+  "env": {
+    "API_ID": {
+      "description": "Your Telegram API ID from https://my.telegram.org",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Your Telegram API Hash from https://my.telegram.org", 
+      "required": true
+    },
+    "BOT_TOKEN": {
+      "description": "Your Telegram Bot Token from @BotFather",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram User ID (for admin access)",
+      "required": false,
+      "value": "123456789"
+    },
+    "DATABASE_URL": {
+      "description": "SQLite database file (leave as default)",
+      "required": false,
+      "value": "split_bot.db"
+    },
+    "PORT": {
+      "description": "Port for web server (Heroku will set automatically)",
+      "required": false,
+      "value": "8080"
+    },
+    "MAX_DOWNLOAD_SIZE": {
+      "description": "Maximum file download size in bytes (2GB default)",
+      "required": false,
+      "value": "2147483648"
+    },
+    "MIN_SPLIT_DURATION": {
+      "description": "Minimum split duration in seconds",
+      "required": false,
+      "value": "10"
+    },
+    "MAX_SPLIT_DURATION": {
+      "description": "Maximum split duration in seconds (1 hour default)",
+      "required": false,
+      "value": "3600"
+    }
+  },
+  "stack": "heroku-22"
+}

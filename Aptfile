@@ -1,0 +1,8 @@
+fontconfig
+libfreetype6
+libfontconfig1
+fonts-dejavu-core
+fonts-noto-core
+fonts-noto-extra
+fonts-noto-unhinted
+fonts-unifont

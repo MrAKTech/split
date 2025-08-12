@@ -1,0 +1,555 @@
+#!/usr/bin/env python3
+"""
+EXACT SPLIT-CORE POSITIONING INTERFACE
+Creates the exact button layout shown in the screenshot
+"""
+
+from pyrogram import Client, filters
+from pyrogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, InputMediaPhoto, Message
+from core.template_manager import TemplateManager
+from helper.database import CompatibilityLayer
+import logging
+import os
+
+logger = logging.getLogger(__name__)
+template_manager = TemplateManager()
+db = CompatibilityLayer()
+
+# User states for manual input
+user_states = {}
+
+class ExactSplitCorePositioning:
+    """Creates the exact interface from the screenshot"""
+    
+    def __init__(self):
+        self.template_manager = template_manager
+        self.db = db
+        self.user_states = user_states
+    
+    def _get_element_display_name(self, element_type: str):
+        """Get display name and info for element type"""
+        if element_type == 'part' or element_type == 'part_number':
+            return {'name': 'Part Number', 'key': 'part_number'}
+        elif element_type == 'text':
+            return {'name': 'Text 1', 'key': 'text'}
+        elif element_type == 'text2':
+            return {'name': 'Text 2', 'key': 'text2'}
+        elif element_type == 'text3':
+            return {'name': 'Text 3', 'key': 'text3'}
+        elif element_type == 'logo':
+            return {'name': 'Logo 1', 'key': 'logo'}
+        elif element_type == 'logo2':
+            return {'name': 'Logo 2', 'key': 'logo2'}
+        elif element_type == 'logo3':
+            return {'name': 'Logo 3', 'key': 'logo3'}
+        else:
+            return {'name': 'Element', 'key': element_type}
+    
+    def _get_element_position_and_key(self, template, element_type):
+        """Get current position and template key for any element type with robust error handling"""
+        try:
+            if element_type == 'part' or element_type == 'part_number':
+                key = 'part_number'
+                if key not in template or not isinstance(template[key], dict):
+                    template[key] = {'enabled': True, 'position': [10, 10], 'font_size': 32, 'color': 'white'}
+                elif ('position' not in template[key] or 
+                      not isinstance(template[key]['position'], list) or 
+                      len(template[key]['position']) != 2 or
+                      not all(isinstance(x, (int, float)) for x in template[key]['position'])):
+                    template[key]['position'] = [10, 10]
+                # Ensure required fields exist
+                if 'font_size' not in template[key]:
+                    template[key]['font_size'] = 32
+                return template[key]['position'], key
+            elif element_type.startswith('text'):
+                key = element_type if element_type in ['text', 'text2', 'text3'] else 'text'
+                if key not in template or not isinstance(template[key], dict):
+                    default_positions = {'text': [540, 576], 'text2': [540, 626], 'text3': [540, 676]}
+                    template[key] = {'enabled': True, 'position': default_positions.get(key, [540, 576]), 'font_size': 32, 'color': 'white'}
+                elif ('position' not in template[key] or 
+                      not isinstance(template[key]['position'], list) or 
+                      len(template[key]['position']) != 2 or
+                      not all(isinstance(x, (int, float)) for x in template[key]['position'])):
+                    default_positions = {'text': [540, 576], 'text2': [540, 626], 'text3': [540, 676]}
+                    template[key]['position'] = default_positions.get(key, [540, 576])
+                # Ensure required fields exist
+                if 'font_size' not in template[key]:
+                    template[key]['font_size'] = 32
+                return template[key]['position'], key
+            elif element_type.startswith('logo'):
+                key = element_type if element_type in ['logo', 'logo2', 'logo3'] else 'logo'
+                if key not in template or not isinstance(template[key], dict):
+                    default_positions = {'logo': [10, 10], 'logo2': [110, 10], 'logo3': [210, 10]}
+                    template[key] = {'enabled': True, 'position': default_positions.get(key, [10, 10]), 'size': [100, 100]}
+                elif ('position' not in template[key] or 
+                      not isinstance(template[key]['position'], list) or 
+                      len(template[key]['position']) != 2 or
+                      not all(isinstance(x, (int, float)) for x in template[key]['position'])):
+                    default_positions = {'logo': [10, 10], 'logo2': [110, 10], 'logo3': [210, 10]}
+                    template[key]['position'] = default_positions.get(key, [10, 10])
+                # Ensure required fields exist
+                if 'size' not in template[key]:
+                    template[key]['size'] = [100, 100]
+                return template[key]['position'], key
+            else:
+                # Fallback for unknown element types
+                return [10, 10], element_type
+        except Exception as e:
+            logger.error(f"Error in _get_element_position_and_key for {element_type}: {e}")
+            # Return safe defaults
+            return [10, 10], element_type
+
+    async def show_positioning_interface(self, callback_query: CallbackQuery, element_type: str):
+        """Show the exact interface from the screenshot"""
+        # Handle specific element names (logo2, text3, etc.) or generic ones
+        element_display_names = self._get_element_display_name(element_type)
+        element_name = element_display_names['name']
+        
+        # Get current position
+        user_id = callback_query.from_user.id
+        # Use synchronous database calls since CompatibilityLayer is synchronous
+        template = self.db.get_template(user_id)
+        
+        # Get position and key for this element
+        current_pos, element_key = self._get_element_position_and_key(template, element_type)
+        
+        text = f"""**{element_name} Position Controls**
+
+**Current Position:** X={current_pos[0]}, Y={current_pos[1]}
+
+**Canvas:** 1080x1152 pixels
+**Movement:** 10px per click
+
+Use arrow buttons below to move element:"""
+        
+        # EXACT keyboard layout from the screenshot
+        keyboard = [
+            # Row 1: Up and Down arrows
+            [
+                InlineKeyboardButton("UP", callback_data=f"pos_{element_type}_up"),
+                InlineKeyboardButton("DOWN", callback_data=f"pos_{element_type}_down")
+            ],
+            # Row 2: Left and Right arrows  
+            [
+                InlineKeyboardButton("LEFT", callback_data=f"pos_{element_type}_left"),
+                InlineKeyboardButton("RIGHT", callback_data=f"pos_{element_type}_right")
+            ],
+            # Row 3: Manual and Size
+            [
+                InlineKeyboardButton("Manual", callback_data=f"pos_{element_type}_manual"),
+                InlineKeyboardButton("Size", callback_data=f"pos_{element_type}_size")
+            ],
+            # Row 4: Done button
+            [
+                InlineKeyboardButton("Done", callback_data="start")
+            ]
+        ]
+        
+        try:
+            await callback_query.edit_message_caption(
+                caption=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+        except:
+            await callback_query.edit_message_text(
+                text=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+    
+    async def handle_directional_movement(self, callback_query: CallbackQuery, element_type: str, direction: str):
+        """Handle arrow button clicks exactly like screenshot interface"""
+        user_id = callback_query.from_user.id
+        
+        template = self.db.get_template(user_id)
+        
+        # Get current position and key for this specific element
+        current_pos, element_key = self._get_element_position_and_key(template, element_type)
+        
+        # Calculate new position (10 pixel increments)
+        new_pos = current_pos.copy()
+        
+        if direction == "up":
+            new_pos[1] = max(0, new_pos[1] - 10)
+        elif direction == "down":
+            new_pos[1] = min(1152, new_pos[1] + 10)
+        elif direction == "left":
+            new_pos[0] = max(0, new_pos[0] - 10)
+        elif direction == "right":
+            new_pos[0] = min(1080, new_pos[0] + 10)
+        
+        # Update template using the correct key
+        template[element_key]['position'] = new_pos
+        
+        # Save template
+        self.db.save_template(user_id, template)
+        
+        # Show feedback
+        direction_names = {"up": "UP", "down": "DOWN", "left": "LEFT", "right": "RIGHT"}
+        await callback_query.answer(f"{direction_names[direction]} - Moved to [{new_pos[0]}, {new_pos[1]}]")
+        
+        # Update interface with new position - EXACT same layout  
+        display_info = self._get_element_display_name(element_type)
+        text = f"""**{display_info['name']} Position Controls**
+
+**Current Position:** X={new_pos[0]}, Y={new_pos[1]}
+
+**Canvas:** 1080x1152 pixels
+**Movement:** 10px per click
+
+Use arrow buttons below to move element:"""
+        
+        # EXACT keyboard layout from screenshot
+        keyboard = [
+            [
+                InlineKeyboardButton("UP", callback_data=f"pos_{element_type}_up"),
+                InlineKeyboardButton("DOWN", callback_data=f"pos_{element_type}_down")
+            ],
+            [
+                InlineKeyboardButton("LEFT", callback_data=f"pos_{element_type}_left"),
+                InlineKeyboardButton("RIGHT", callback_data=f"pos_{element_type}_right")
+            ],
+            [
+                InlineKeyboardButton("Manual", callback_data=f"pos_{element_type}_manual"),
+                InlineKeyboardButton("Size", callback_data=f"pos_{element_type}_size")
+            ],
+            [
+                InlineKeyboardButton("Done", callback_data="start")
+            ]
+        ]
+        
+        try:
+            await callback_query.edit_message_caption(
+                caption=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+        except:
+            await callback_query.edit_message_text(
+                text=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+    
+    async def show_manual_input(self, callback_query: CallbackQuery, element_type: str):
+        """Show manual coordinate entry"""
+        user_id = callback_query.from_user.id
+        
+        template = self.db.get_template(user_id)
+        
+        # Get current position using helper method
+        pos, _ = self._get_element_position_and_key(template, element_type)
+        
+        display_info = self._get_element_display_name(element_type)
+        text = f"""📊 **Manual Positioning - {display_info['name']}**
+
+**Current Position:** X={pos[0]}, Y={pos[1]}
+
+**Canvas:** 1080×1152 pixels
+• X: 0-1080 (left to right)
+• Y: 0-1152 (top to bottom)
+• Center: (540, 576)
+
+**Send coordinates as:** `X,Y`
+**Example:** `540,576` for center
+
+Send your coordinates now:"""
+        
+        # Set user state
+        self.user_states[user_id] = {
+            'mode': 'manual_positioning',
+            'element_type': element_type
+        }
+        
+        keyboard = [
+            [InlineKeyboardButton("Cancel", callback_data=f"pos_{element_type}_show")]
+        ]
+        
+        try:
+            await callback_query.edit_message_caption(
+                caption=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+        except:
+            await callback_query.edit_message_text(
+                text=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+    
+    async def handle_manual_coordinates(self, message: Message, element_type: str):
+        """Process manual coordinate input"""
+        user_id = message.from_user.id
+        input_text = message.text.strip()
+        
+        try:
+            coords = [int(x.strip()) for x in input_text.split(',')]
+            
+            if len(coords) == 2:
+                x, y = coords
+                x = max(0, min(1080, x))
+                y = max(0, min(1152, y))
+                
+                # Get template
+                try:
+                    template = await self.template_manager.get_user_template(user_id)
+                except:
+                    template = self.db.get_template(user_id)
+                
+                # Update position using helper method
+                _, element_key = self._get_element_position_and_key(template, element_type)
+                template[element_key]['position'] = [x, y]
+                
+                # Save template
+                try:
+                    await self.template_manager.save_user_template(user_id, template)
+                except:
+                    self.db.save_template(user_id, template)
+                
+                # Send confirmation with screenshot-style interface
+                keyboard = [
+                    [
+                        InlineKeyboardButton("⬆️", callback_data=f"pos_{element_type}_up"),
+                        InlineKeyboardButton("⬇️", callback_data=f"pos_{element_type}_down")
+                    ],
+                    [
+                        InlineKeyboardButton("⬅️", callback_data=f"pos_{element_type}_left"),
+                        InlineKeyboardButton("➡️", callback_data=f"pos_{element_type}_right")
+                    ],
+                    [
+                        InlineKeyboardButton("📊 Manual", callback_data=f"pos_{element_type}_manual"),
+                        InlineKeyboardButton("🔍 Size", callback_data=f"pos_{element_type}_size")
+                    ],
+                    [
+                        InlineKeyboardButton("Done", callback_data="start")
+                    ]
+                ]
+                
+                await message.reply_text(
+                    f"Position Updated\n\n"
+                    f"**New Position:** X={x}, Y={y}\n\n"
+                    f"Use controls to adjust further:",
+                    reply_markup=InlineKeyboardMarkup(keyboard)
+                )
+            else:
+                raise ValueError("Invalid format")
+                
+        except (ValueError, IndexError):
+            await message.reply_text(
+                "Invalid Format\n\n"
+                "Send coordinates as: `X,Y`\n"
+                "Example: `540,576`",
+                reply_markup=InlineKeyboardMarkup([
+                    [InlineKeyboardButton("Cancel", callback_data=f"pos_{element_type}_show")]
+                ])
+            )
+        
+        # Clear user state
+        self.user_states.pop(user_id, None)
+    
+    async def handle_size_adjustment(self, callback_query: CallbackQuery, element_type: str):
+        """Handle size adjustments for logos and font adjustments for text/part"""
+        user_id = callback_query.from_user.id
+        
+        template = self.db.get_template(user_id)
+        
+        # Handle font size for text and part elements
+        if element_type.startswith('text') or element_type in ['part', 'part_number']:
+            display_info = self._get_element_display_name(element_type)
+            text = f"""🔤 **Font Size Adjustment - {display_info['name']}**
+
+**Current Settings:**"""
+            
+            # Get element key and font size using helper method
+            _, element_key = self._get_element_position_and_key(template, element_type)
+            font_size = template.get(element_key, {}).get('font_size', 32)
+            text += f"\n**Font Size:** {font_size}px"
+            
+            text += f"""
+
+**Canvas:** 1080×1152 pixels
+**Font Range:** 8px - 100px
+
+Use buttons to adjust font size:"""
+            
+            keyboard = [
+                [
+                    InlineKeyboardButton("Font+", callback_data=f"pos_{element_type}_fontplus"),
+                    InlineKeyboardButton("Font-", callback_data=f"pos_{element_type}_fontminus")
+                ],
+                [
+                    InlineKeyboardButton("UP", callback_data=f"pos_{element_type}_up"),
+                    InlineKeyboardButton("DOWN", callback_data=f"pos_{element_type}_down")
+                ],
+                [
+                    InlineKeyboardButton("LEFT", callback_data=f"pos_{element_type}_left"),
+                    InlineKeyboardButton("RIGHT", callback_data=f"pos_{element_type}_right")
+                ],
+                [
+                    InlineKeyboardButton("Done", callback_data="start")
+                ]
+            ]
+        
+        # Handle size for logo elements
+        elif element_type.startswith('logo'):
+            display_info = self._get_element_display_name(element_type)
+            _, element_key = self._get_element_position_and_key(template, element_type)
+            size = template.get(element_key, {}).get('size', [100, 100])
+            
+            text = f"""🔍 **Size Adjustment - {display_info['name']}**
+
+**Current Size:** {size[0]} × {size[1]} pixels
+
+**Canvas:** 1080×1152 pixels
+**Size Range:** 10px - 500px
+
+Use buttons to adjust size:"""
+            
+            keyboard = [
+                [
+                    InlineKeyboardButton("Bigger", callback_data=f"pos_{element_type}_bigger"),
+                    InlineKeyboardButton("Smaller", callback_data=f"pos_{element_type}_smaller")
+                ],
+                [
+                    InlineKeyboardButton("UP", callback_data=f"pos_{element_type}_up"),
+                    InlineKeyboardButton("DOWN", callback_data=f"pos_{element_type}_down")
+                ],
+                [
+                    InlineKeyboardButton("LEFT", callback_data=f"pos_{element_type}_left"),
+                    InlineKeyboardButton("RIGHT", callback_data=f"pos_{element_type}_right")
+                ],
+                [
+                    InlineKeyboardButton("Done", callback_data="start")
+                ]
+            ]
+        else:
+            await callback_query.answer("Size adjustment not available for this element")
+            return
+        
+        try:
+            await callback_query.edit_message_caption(
+                caption=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+        except:
+            await callback_query.edit_message_text(
+                text=text,
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+    
+    async def handle_size_change(self, callback_query: CallbackQuery, element_type: str, action: str):
+        """Handle font size and logo size changes"""
+        user_id = callback_query.from_user.id
+        
+        template = self.db.get_template(user_id)
+        
+        # Handle font size changes for text and part elements
+        if action in ["fontplus", "fontminus"]:
+            if element_type.startswith('text') or element_type in ['part', 'part_number']:
+                # Use helper method to get the correct element key
+                _, element_key = self._get_element_position_and_key(template, element_type)
+                current_size = template[element_key]['font_size']
+                
+                if action == "fontplus":
+                    new_size = min(100, current_size + 4)
+                else:  # fontminus
+                    new_size = max(8, current_size - 4)
+                
+                template[element_key]['font_size'] = new_size
+                feedback = f"Font size: {new_size}px"
+        
+        # Handle logo size changes
+        elif action in ["bigger", "smaller"]:
+            if element_type.startswith('logo'):
+                # Use helper method to get the correct element key
+                _, element_key = self._get_element_position_and_key(template, element_type)
+                current_size = template[element_key]['size']
+                
+                if action == "bigger":
+                    new_size = [min(500, int(current_size[0] * 1.1)), min(500, int(current_size[1] * 1.1))]
+                else:  # smaller
+                    new_size = [max(10, int(current_size[0] * 0.9)), max(10, int(current_size[1] * 0.9))]
+                
+                template[element_key]['size'] = new_size
+                feedback = f"Size: {new_size[0]}x{new_size[1]}px"
+        
+        # Save template
+        self.db.save_template(user_id, template)
+        
+        # Show feedback
+        await callback_query.answer(feedback)
+        
+        # Refresh the size adjustment interface
+        await self.handle_size_adjustment(callback_query, element_type)
+
+# Global instance
+exact_positioning = ExactSplitCorePositioning()
+
+# ========== CALLBACK HANDLERS ==========
+
+@Client.on_callback_query(filters.regex(r"^pos_"))
+async def handle_positioning_callback(client: Client, callback_query: CallbackQuery):
+    """Handle positioning callbacks - EXACT screenshot interface"""
+    data = callback_query.data
+    parts = data.split('_')
+    
+    # Handle both formats:
+    # Old format: pos_logo_show (generic)
+    # New format: pos_logo_logo2_show (specific element)
+    
+    if len(parts) >= 3:
+        # Handle different callback formats:
+        # Format 1: pos_logo_show (generic)
+        # Format 2: pos_logo_logo2_show (specific element with 4 parts) 
+        # Format 3: pos_logo2_up (specific element with 3 parts from arrows)
+        
+        if len(parts) == 4 and parts[2] in ['logo', 'logo2', 'logo3', 'text', 'text2', 'text3']:
+            # Format 2: Specific element with 4 parts (pos_logo_logo2_show)
+            element_key = parts[2]      # logo2, text3, etc.
+            action = parts[3]           # show, up, down, left, right, manual, size
+            element_type_for_positioning = element_key
+        elif len(parts) == 3:
+            # Could be Format 1 (pos_logo_show) or Format 3 (pos_logo2_up)
+            potential_element = parts[1]  # logo, logo2, text, text2, etc.
+            action = parts[2]            # show, up, down, etc.
+            
+            # Check if parts[1] is a specific element key
+            if potential_element in ['logo', 'logo2', 'logo3', 'text', 'text2', 'text3', 'part', 'part_number']:
+                element_type_for_positioning = potential_element
+            else:
+                # Fallback to generic
+                element_type_for_positioning = potential_element
+        else:
+            # Fallback for any other format
+            element_type_for_positioning = parts[1] if len(parts) > 1 else 'unknown'
+            action = parts[-1] if len(parts) > 2 else 'show'
+        
+        if action == "show":
+            await exact_positioning.show_positioning_interface(callback_query, element_type_for_positioning)
+        elif action in ["up", "down", "left", "right"]:
+            await exact_positioning.handle_directional_movement(callback_query, element_type_for_positioning, action)
+        elif action == "manual":
+            await exact_positioning.show_manual_input(callback_query, element_type_for_positioning)
+        elif action == "size":
+            await exact_positioning.handle_size_adjustment(callback_query, element_type_for_positioning)
+        elif action in ["fontplus", "fontminus", "bigger", "smaller"]:
+            await exact_positioning.handle_size_change(callback_query, element_type_for_positioning, action)
+
+@Client.on_message(filters.text & filters.private)
+async def handle_manual_coordinate_input(client: Client, message: Message):
+    """Handle manual coordinate input"""
+    user_id = message.from_user.id
+    
+    if user_id in user_states and user_states[user_id].get('mode') == 'manual_positioning':
+        element_type = user_states[user_id]['element_type']
+        await exact_positioning.handle_manual_coordinates(message, element_type)
+
+# ========== BUTTON CREATORS FOR START MENU ==========
+
+def create_logo_position_button():
+    """Create logo positioning button"""
+    return InlineKeyboardButton("🏷️ Logo Position", callback_data="pos_logo_show")
+
+def create_text_position_button():
+    """Create text positioning button"""
+    return InlineKeyboardButton("📝 Text Position", callback_data="pos_text_show")
+
+def create_part_position_button():
+    """Create part positioning button"""
+    return InlineKeyboardButton("🔢 Part Position", callback_data="pos_part_show")

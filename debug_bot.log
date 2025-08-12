@@ -1,0 +1,1035 @@
+2025-08-11 17:33:01,098 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-08-11 17:33:01,100 - DEBUG_BOT - INFO - ================================================================================
+2025-08-11 17:33:01,100 - DEBUG_BOT - INFO - STARTING DEBUG BOT FOR POSITION CONTROLS
+2025-08-11 17:33:01,100 - DEBUG_BOT - INFO - ================================================================================
+2025-08-11 17:33:01,100 - DEBUG_BOT - INFO - This bot will log ALL callback interactions
+2025-08-11 17:33:01,100 - DEBUG_BOT - INFO - Use this to debug position control button issues
+2025-08-11 17:33:01,100 - DEBUG_BOT - INFO - ================================================================================
+2025-08-11 17:33:01,476 - pyrogram.session.auth - INFO - Start creating a new auth key on DC2
+2025-08-11 17:33:01,477 - pyrogram.connection.connection - INFO - Connecting...
+2025-08-11 17:33:01,791 - pyrogram.connection.connection - INFO - Connected! Production DC2 - IPv4
+2025-08-11 17:33:01,792 - pyrogram.session.auth - DEBUG - Send req_pq: 124175955280524668273115168968394501298
+2025-08-11 17:33:02,457 - pyrogram.session.auth - DEBUG - Got ResPq: -133656373716627413748248176394399473064
+2025-08-11 17:33:02,457 - pyrogram.session.auth - DEBUG - Server public key fingerprints: [
+    -3414540481677951611,
+    847625836280919973,
+    -4344800451088585951
+]
+2025-08-11 17:33:02,458 - pyrogram.session.auth - DEBUG - Fingerprint unknown: -3414540481677951611
+2025-08-11 17:33:02,458 - pyrogram.session.auth - DEBUG - Using fingerprint: 847625836280919973
+2025-08-11 17:33:02,458 - pyrogram.session.auth - DEBUG - Start PQ factorization: 2896394533560466649
+2025-08-11 17:33:02,480 - pyrogram.session.auth - DEBUG - Done PQ factorization (0.022s): 1581550123 1831364363
+2025-08-11 17:33:02,481 - pyrogram.session.auth - DEBUG - Done encrypt data with RSA
+2025-08-11 17:33:02,481 - pyrogram.session.auth - DEBUG - Send req_DH_params
+2025-08-11 17:33:03,327 - pyrogram.session.auth - DEBUG - Done decrypting answer
+2025-08-11 17:33:03,327 - pyrogram.session.auth - DEBUG - Delta time: -1.328
+2025-08-11 17:33:03,347 - pyrogram.session.auth - DEBUG - Send set_client_DH_params
+2025-08-11 17:33:05,083 - pyrogram.session.auth - DEBUG - DH parameters check: OK
+2025-08-11 17:33:05,084 - pyrogram.session.auth - DEBUG - g_a and g_b validation: OK
+2025-08-11 17:33:05,084 - pyrogram.session.auth - DEBUG - SHA1 hash values check: OK
+2025-08-11 17:33:05,084 - pyrogram.session.auth - DEBUG - Nonce fields check: OK
+2025-08-11 17:33:05,084 - pyrogram.session.auth - DEBUG - Server salt: 8344429408370926707
+2025-08-11 17:33:05,084 - pyrogram.session.auth - INFO - Done auth key exchange: DhGenOk
+2025-08-11 17:33:05,084 - pyrogram.connection.connection - INFO - Disconnected
+2025-08-11 17:33:05,095 - pyrogram.connection.connection - INFO - Connecting...
+2025-08-11 17:33:05,417 - pyrogram.connection.connection - INFO - Connected! Production DC2 - IPv4
+2025-08-11 17:33:05,417 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297313874575360,
+    "seq_no": 0,
+    "length": 12,
+    "body": {
+        "_": "functions.Ping",
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:05,420 - pyrogram.session.session - INFO - NetworkTask started
+2025-08-11 17:33:06,099 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297318203662337,
+    "seq_no": 0,
+    "length": 28,
+    "body": {
+        "_": "types.BadServerSalt",
+        "bad_msg_id": 7537297313874575360,
+        "bad_msg_seqno": 0,
+        "error_code": 48,
+        "new_server_salt": 8344429408370926707
+    }
+}
+2025-08-11 17:33:06,099 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297318169542656,
+    "seq_no": 0,
+    "length": 12,
+    "body": {
+        "_": "functions.Ping",
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:06,421 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297319586556937,
+    "seq_no": 2,
+    "length": 88,
+    "body": {
+        "_": "MsgContainer",
+        "messages": [
+            {
+                "_": "Message",
+                "msg_id": 7537297319586556929,
+                "seq_no": 1,
+                "length": 28,
+                "body": {
+                    "_": "types.NewSessionCreated",
+                    "first_msg_id": 7537297318169542656,
+                    "unique_id": 5310716775914026358,
+                    "server_salt": 8344429408370926707
+                }
+            },
+            {
+                "_": "Message",
+                "msg_id": 7537297319586556933,
+                "seq_no": 2,
+                "length": 20,
+                "body": {
+                    "_": "types.Pong",
+                    "msg_id": 7537297318169542656,
+                    "ping_id": 0
+                }
+            }
+        ]
+    }
+}
+2025-08-11 17:33:06,425 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297318169542668,
+    "seq_no": 1,
+    "length": 84,
+    "body": {
+        "_": "functions.InvokeWithLayer",
+        "layer": 158,
+        "query": {
+            "_": "functions.InitConnection",
+            "api_id": 24114337,
+            "device_model": "CPython 3.13.6",
+            "system_version": "Windows 11",
+            "app_version": "Pyrogram 2.0.106",
+            "system_lang_code": "en",
+            "lang_pack": "",
+            "lang_code": "en",
+            "query": {
+                "_": "functions.help.GetConfig"
+            }
+        }
+    }
+}
+2025-08-11 17:33:06,854 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297321437031425,
+    "seq_no": 3,
+    "length": 396,
+    "body": {
+        "_": "types.RpcResult",
+        "req_msg_id": 7537297318169542668,
+        "result": {
+            "_": "types.Config",
+            "date": 1754913786,
+            "expires": 1754917060,
+            "test_mode": false,
+            "this_dc": 2,
+            "dc_options": [
+                {
+                    "_": "types.DcOption",
+                    "id": 1,
+                    "ip_address": "149.154.175.53",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 1,
+                    "ip_address": "149.154.175.53",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 1,
+                    "ip_address": "2001:0b28:f23d:f001:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "149.154.167.41",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "149.154.167.41",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "149.154.167.222",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "2001:067c:04e8:f002:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "2001:067c:04e8:f002:0000:0000:0000:000b",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 3,
+                    "ip_address": "149.154.175.100",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 3,
+                    "ip_address": "149.154.175.100",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 3,
+                    "ip_address": "2001:0b28:f23d:f003:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "149.154.167.92",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "149.154.167.92",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "2001:067c:04e8:f004:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "149.154.164.250",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "2001:067c:04e8:f004:0000:0000:0000:000b",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 5,
+                    "ip_address": "2001:0b28:f23f:f005:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 5,
+                    "ip_address": "91.108.56.110",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 5,
+                    "ip_address": "91.108.56.110",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                }
+            ],
+            "dc_txt_domain_name": "apv3.stel.com",
+            "chat_size_max": 200,
+            "megagroup_size_max": 200000,
+            "forwarded_count_max": 100,
+            "online_update_period_ms": 210000,
+            "offline_blur_timeout_ms": 5000,
+            "offline_idle_timeout_ms": 30000,
+            "online_cloud_timeout_ms": 300000,
+            "notify_cloud_delay_ms": 30000,
+            "notify_default_delay_ms": 1500,
+            "push_chat_period_ms": 60000,
+            "push_chat_limit": 2,
+            "edit_time_limit": 172800,
+            "revoke_time_limit": 2147483647,
+            "revoke_pm_time_limit": 2147483647,
+            "rating_e_decay": 2419200,
+            "stickers_recent_limit": 200,
+            "channels_read_media_period": 604800,
+            "call_receive_timeout_ms": 20000,
+            "call_ring_timeout_ms": 90000,
+            "call_connect_timeout_ms": 30000,
+            "call_packet_timeout_ms": 10000,
+            "me_url_prefix": "https://t.me/",
+            "caption_length_max": 1024,
+            "message_length_max": 4096,
+            "webfile_dc_id": 4,
+            "default_p2p_contacts": true,
+            "preload_featured_stickers": false,
+            "revoke_pm_inbox": true,
+            "blocked_mode": false,
+            "force_try_ipv6": false,
+            "gif_search_username": "gif",
+            "venue_search_username": "foursquare",
+            "img_search_username": "bing"
+        }
+    }
+}
+2025-08-11 17:33:06,855 - pyrogram.session.session - INFO - Session initialized: Layer 158
+2025-08-11 17:33:06,856 - pyrogram.session.session - INFO - Device: CPython 3.13.6 - Pyrogram 2.0.106
+2025-08-11 17:33:06,856 - pyrogram.session.session - INFO - System: Windows 11 (en)
+2025-08-11 17:33:06,856 - pyrogram.session.session - INFO - Session started
+2025-08-11 17:33:06,857 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297318169542676,
+    "seq_no": 3,
+    "length": 96,
+    "body": {
+        "_": "functions.auth.ImportBotAuthorization",
+        "flags": 0,
+        "api_id": 24114337,
+        "api_hash": "134f81681171e101b2415630b9b2d61d",
+        "bot_auth_token": "7835884681:AAEYyPpycxWU-siA2t6q9wVWfkW4Ru1S0s0"
+    }
+}
+2025-08-11 17:33:06,857 - pyrogram.session.session - INFO - PingTask started
+2025-08-11 17:33:07,277 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297323262778369,
+    "seq_no": 5,
+    "length": 36,
+    "body": {
+        "_": "types.RpcResult",
+        "req_msg_id": 7537297318169542676,
+        "result": {
+            "_": "types.RpcError",
+            "error_code": 303,
+            "error_message": "USER_MIGRATE_5"
+        }
+    }
+}
+2025-08-11 17:33:07,278 - pyrogram.session.session - INFO - PingTask stopped
+2025-08-11 17:33:07,278 - pyrogram.session.session - INFO - NetworkTask stopped
+2025-08-11 17:33:07,279 - pyrogram.connection.connection - INFO - Disconnected
+2025-08-11 17:33:07,279 - pyrogram.session.session - INFO - Session stopped
+2025-08-11 17:33:07,290 - pyrogram.session.auth - INFO - Start creating a new auth key on DC5
+2025-08-11 17:33:07,291 - pyrogram.connection.connection - INFO - Connecting...
+2025-08-11 17:33:07,390 - pyrogram.connection.connection - INFO - Connected! Production DC5 - IPv4
+2025-08-11 17:33:07,390 - pyrogram.session.auth - DEBUG - Send req_pq: -58015071567027606432674817071083040394
+2025-08-11 17:33:07,631 - pyrogram.session.auth - DEBUG - Got ResPq: 41919238940785892800134854999280204380
+2025-08-11 17:33:07,631 - pyrogram.session.auth - DEBUG - Server public key fingerprints: [
+    -3414540481677951611,
+    847625836280919973,
+    -4344800451088585951
+]
+2025-08-11 17:33:07,631 - pyrogram.session.auth - DEBUG - Fingerprint unknown: -3414540481677951611
+2025-08-11 17:33:07,631 - pyrogram.session.auth - DEBUG - Using fingerprint: 847625836280919973
+2025-08-11 17:33:07,631 - pyrogram.session.auth - DEBUG - Start PQ factorization: 2532544219987247017
+2025-08-11 17:33:07,647 - pyrogram.session.auth - DEBUG - Done PQ factorization (0.016s): 1421091521 1782111977
+2025-08-11 17:33:07,647 - pyrogram.session.auth - DEBUG - Done encrypt data with RSA
+2025-08-11 17:33:07,647 - pyrogram.session.auth - DEBUG - Send req_DH_params
+2025-08-11 17:33:08,211 - pyrogram.session.auth - DEBUG - Done decrypting answer
+2025-08-11 17:33:08,211 - pyrogram.session.auth - DEBUG - Delta time: -1.212
+2025-08-11 17:33:08,232 - pyrogram.session.auth - DEBUG - Send set_client_DH_params
+2025-08-11 17:33:10,529 - pyrogram.session.auth - DEBUG - DH parameters check: OK
+2025-08-11 17:33:10,530 - pyrogram.session.auth - DEBUG - g_a and g_b validation: OK
+2025-08-11 17:33:10,530 - pyrogram.session.auth - DEBUG - SHA1 hash values check: OK
+2025-08-11 17:33:10,530 - pyrogram.session.auth - DEBUG - Nonce fields check: OK
+2025-08-11 17:33:10,530 - pyrogram.session.auth - DEBUG - Server salt: 13716087895501915957
+2025-08-11 17:33:10,530 - pyrogram.session.auth - INFO - Done auth key exchange: DhGenOk
+2025-08-11 17:33:10,530 - pyrogram.connection.connection - INFO - Disconnected
+2025-08-11 17:33:10,539 - pyrogram.connection.connection - INFO - Connecting...
+2025-08-11 17:33:10,636 - pyrogram.connection.connection - INFO - Connected! Production DC5 - IPv4
+2025-08-11 17:33:10,636 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297335349411840,
+    "seq_no": 0,
+    "length": 12,
+    "body": {
+        "_": "functions.Ping",
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:10,637 - pyrogram.session.session - INFO - NetworkTask started
+2025-08-11 17:33:10,876 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297339406137345,
+    "seq_no": 0,
+    "length": 28,
+    "body": {
+        "_": "types.BadServerSalt",
+        "bad_msg_id": 7537297335349411840,
+        "bad_msg_seqno": 0,
+        "error_code": 48,
+        "new_server_salt": -4730656178207635659
+    }
+}
+2025-08-11 17:33:10,877 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297335349411844,
+    "seq_no": 0,
+    "length": 12,
+    "body": {
+        "_": "functions.Ping",
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:10,975 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297339840487433,
+    "seq_no": 2,
+    "length": 88,
+    "body": {
+        "_": "MsgContainer",
+        "messages": [
+            {
+                "_": "Message",
+                "msg_id": 7537297339840487425,
+                "seq_no": 1,
+                "length": 28,
+                "body": {
+                    "_": "types.NewSessionCreated",
+                    "first_msg_id": 7537297335349411844,
+                    "unique_id": -8299547038310020298,
+                    "server_salt": -4730656178207635659
+                }
+            },
+            {
+                "_": "Message",
+                "msg_id": 7537297339840487429,
+                "seq_no": 2,
+                "length": 20,
+                "body": {
+                    "_": "types.Pong",
+                    "msg_id": 7537297335349411844,
+                    "ping_id": 0
+                }
+            }
+        ]
+    }
+}
+2025-08-11 17:33:10,979 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297335349411856,
+    "seq_no": 1,
+    "length": 84,
+    "body": {
+        "_": "functions.InvokeWithLayer",
+        "layer": 158,
+        "query": {
+            "_": "functions.InitConnection",
+            "api_id": 24114337,
+            "device_model": "CPython 3.13.6",
+            "system_version": "Windows 11",
+            "app_version": "Pyrogram 2.0.106",
+            "system_lang_code": "en",
+            "lang_pack": "",
+            "lang_code": "en",
+            "query": {
+                "_": "functions.help.GetConfig"
+            }
+        }
+    }
+}
+2025-08-11 17:33:11,091 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297340325895169,
+    "seq_no": 3,
+    "length": 396,
+    "body": {
+        "_": "types.RpcResult",
+        "req_msg_id": 7537297335349411856,
+        "result": {
+            "_": "types.Config",
+            "date": 1754913791,
+            "expires": 1754917100,
+            "test_mode": false,
+            "this_dc": 5,
+            "dc_options": [
+                {
+                    "_": "types.DcOption",
+                    "id": 1,
+                    "ip_address": "149.154.175.53",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 1,
+                    "ip_address": "149.154.175.53",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 1,
+                    "ip_address": "2001:0b28:f23d:f001:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "149.154.167.41",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "149.154.167.41",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "149.154.167.222",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "2001:067c:04e8:f002:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 2,
+                    "ip_address": "2001:067c:04e8:f002:0000:0000:0000:000b",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 3,
+                    "ip_address": "149.154.175.100",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 3,
+                    "ip_address": "149.154.175.100",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 3,
+                    "ip_address": "2001:0b28:f23d:f003:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "149.154.167.92",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "149.154.167.92",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "2001:067c:04e8:f004:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "149.154.164.250",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 4,
+                    "ip_address": "2001:067c:04e8:f004:0000:0000:0000:000b",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": true,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 5,
+                    "ip_address": "2001:0b28:f23f:f005:0000:0000:0000:000a",
+                    "port": 443,
+                    "ipv6": true,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 5,
+                    "ip_address": "91.108.56.110",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": false,
+                    "this_port_only": false
+                },
+                {
+                    "_": "types.DcOption",
+                    "id": 5,
+                    "ip_address": "91.108.56.110",
+                    "port": 443,
+                    "ipv6": false,
+                    "media_only": false,
+                    "tcpo_only": false,
+                    "cdn": false,
+                    "static": true,
+                    "this_port_only": false
+                }
+            ],
+            "dc_txt_domain_name": "apv3.stel.com",
+            "chat_size_max": 200,
+            "megagroup_size_max": 200000,
+            "forwarded_count_max": 100,
+            "online_update_period_ms": 210000,
+            "offline_blur_timeout_ms": 5000,
+            "offline_idle_timeout_ms": 30000,
+            "online_cloud_timeout_ms": 300000,
+            "notify_cloud_delay_ms": 30000,
+            "notify_default_delay_ms": 1500,
+            "push_chat_period_ms": 60000,
+            "push_chat_limit": 2,
+            "edit_time_limit": 172800,
+            "revoke_time_limit": 2147483647,
+            "revoke_pm_time_limit": 2147483647,
+            "rating_e_decay": 2419200,
+            "stickers_recent_limit": 200,
+            "channels_read_media_period": 604800,
+            "call_receive_timeout_ms": 20000,
+            "call_ring_timeout_ms": 90000,
+            "call_connect_timeout_ms": 30000,
+            "call_packet_timeout_ms": 10000,
+            "me_url_prefix": "https://t.me/",
+            "caption_length_max": 1024,
+            "message_length_max": 4096,
+            "webfile_dc_id": 4,
+            "default_p2p_contacts": true,
+            "preload_featured_stickers": false,
+            "revoke_pm_inbox": true,
+            "blocked_mode": false,
+            "force_try_ipv6": false,
+            "gif_search_username": "gif",
+            "venue_search_username": "foursquare",
+            "img_search_username": "bing"
+        }
+    }
+}
+2025-08-11 17:33:11,092 - pyrogram.session.session - INFO - Session initialized: Layer 158
+2025-08-11 17:33:11,092 - pyrogram.session.session - INFO - Device: CPython 3.13.6 - Pyrogram 2.0.106
+2025-08-11 17:33:11,092 - pyrogram.session.session - INFO - System: Windows 11 (en)
+2025-08-11 17:33:11,092 - pyrogram.session.session - INFO - Session started
+2025-08-11 17:33:11,092 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297339644379140,
+    "seq_no": 3,
+    "length": 96,
+    "body": {
+        "_": "functions.auth.ImportBotAuthorization",
+        "flags": 0,
+        "api_id": 24114337,
+        "api_hash": "134f81681171e101b2415630b9b2d61d",
+        "bot_auth_token": "7835884681:AAEYyPpycxWU-siA2t6q9wVWfkW4Ru1S0s0"
+    }
+}
+2025-08-11 17:33:11,092 - pyrogram.session.session - INFO - PingTask started
+2025-08-11 17:33:11,224 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297340895849473,
+    "seq_no": 5,
+    "length": 76,
+    "body": {
+        "_": "types.RpcResult",
+        "req_msg_id": 7537297339644379140,
+        "result": {
+            "_": "types.auth.Authorization",
+            "user": {
+                "_": "types.User",
+                "id": 7835884681,
+                "is_self": true,
+                "contact": false,
+                "mutual_contact": false,
+                "deleted": false,
+                "bot": true,
+                "bot_chat_history": false,
+                "bot_nochats": false,
+                "verified": false,
+                "restricted": false,
+                "min": false,
+                "bot_inline_geo": false,
+                "support": false,
+                "scam": false,
+                "apply_min_photo": true,
+                "fake": false,
+                "bot_attach_menu": false,
+                "premium": false,
+                "attach_menu_enabled": false,
+                "bot_can_edit": true,
+                "access_hash": 535385824045301298,
+                "first_name": "insta",
+                "username": "mrak_insta_bot",
+                "bot_info_version": 2,
+                "restriction_reason": [],
+                "usernames": []
+            },
+            "setup_password_required": false
+        }
+    }
+}
+2025-08-11 17:33:11,240 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297339644379148,
+    "seq_no": 5,
+    "length": 4,
+    "body": {
+        "_": "functions.updates.GetState"
+    }
+}
+2025-08-11 17:33:11,398 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297341479584769,
+    "seq_no": 7,
+    "length": 36,
+    "body": {
+        "_": "types.RpcResult",
+        "req_msg_id": 7537297339644379148,
+        "result": {
+            "_": "types.updates.State",
+            "pts": 8283,
+            "qts": 0,
+            "date": 1754913791,
+            "seq": 1,
+            "unread_count": 678
+        }
+    }
+}
+2025-08-11 17:33:11,399 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297339644379156,
+    "seq_no": 7,
+    "length": 8,
+    "body": {
+        "_": "functions.users.GetFullUser",
+        "id": {
+            "_": "types.InputUserSelf"
+        }
+    }
+}
+2025-08-11 17:33:11,526 - pyrogram.dispatcher - INFO - Started 10 HandlerTasks
+2025-08-11 17:33:11,526 - DEBUG_BOT - INFO - Debug bot started successfully!
+2025-08-11 17:33:11,526 - DEBUG_BOT - INFO - Send /start to test position control buttons
+2025-08-11 17:33:16,101 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297361119215616,
+    "seq_no": 9,
+    "length": 16,
+    "body": {
+        "_": "functions.PingDelayDisconnect",
+        "ping_id": 0,
+        "disconnect_delay": 25
+    }
+}
+2025-08-11 17:33:16,200 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297362279002113,
+    "seq_no": 10,
+    "length": 20,
+    "body": {
+        "_": "types.Pong",
+        "msg_id": 7537297361119215616,
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:21,116 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297382594052096,
+    "seq_no": 11,
+    "length": 16,
+    "body": {
+        "_": "functions.PingDelayDisconnect",
+        "ping_id": 0,
+        "disconnect_delay": 25
+    }
+}
+2025-08-11 17:33:21,218 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297383826930689,
+    "seq_no": 10,
+    "length": 20,
+    "body": {
+        "_": "types.Pong",
+        "msg_id": 7537297382594052096,
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:26,122 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297404068888576,
+    "seq_no": 13,
+    "length": 16,
+    "body": {
+        "_": "functions.PingDelayDisconnect",
+        "ping_id": 0,
+        "disconnect_delay": 25
+    }
+}
+2025-08-11 17:33:26,224 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297405330278401,
+    "seq_no": 10,
+    "length": 20,
+    "body": {
+        "_": "types.Pong",
+        "msg_id": 7537297404068888576,
+        "ping_id": 0
+    }
+}
+2025-08-11 17:33:31,131 - pyrogram.session.session - DEBUG - Sent: {
+    "_": "Message",
+    "msg_id": 7537297425543725056,
+    "seq_no": 15,
+    "length": 16,
+    "body": {
+        "_": "functions.PingDelayDisconnect",
+        "ping_id": 0,
+        "disconnect_delay": 25
+    }
+}
+2025-08-11 17:33:31,234 - pyrogram.session.session - DEBUG - Received: {
+    "_": "Message",
+    "msg_id": 7537297426842640385,
+    "seq_no": 10,
+    "length": 20,
+    "body": {
+        "_": "types.Pong",
+        "msg_id": 7537297425543725056,
+        "ping_id": 0
+    }
+}

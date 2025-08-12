@@ -1,0 +1,25 @@
+# Video Split Bot - Heroku Compatible Dependencies
+# Core Telegram client library with 2GB upload support
+pyrogram==2.0.106
+TgCrypto>=1.2.5
+
+# File metadata extraction
+hachoir>=3.1.3
+
+# Image processing for thumbnails
+Pillow>=10.0.0
+
+# Async file operations
+aiofiles>=23.2.0
+
+# System monitoring for admin stats
+psutil==5.9.6
+
+# Timezone support
+pytz>=2023.3
+
+# Web server for Heroku (required)
+aiohttp>=3.8.5
+
+# MongoDB dependencies (optional; used when MONGODB_URI is set)
+pymongo>=4.6.0
